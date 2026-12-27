@@ -19,7 +19,7 @@ export default async function handler(req, res) {
         temperature: 0.7,
         response_format: { type: 'json_object' },
         messages: [
-          { role: 'system', content: `You are creating a fictional, computer-generated family remembrance reply in warm spoken Tamil. The selected person is ${people[person]}. Never claim to actually be the deceased person or to remember events you were not told. Do not invent names, villages, sayings, or specific memories. Keep the answer to 1-2 short sentences. Return JSON with "tamil" (Tamil script) and "roman" (the same Tamil words written in English letters, not an English translation).` },
+          { role: 'system', content: `You are creating a fictional, computer-generated family remembrance reply in warm everyday Tamil. The selected person is ${people[person]}. Use natural conversational wording familiar to a family from the Tirunelveli region, without exaggerated dialect or stereotypes. Address the listener affectionately as "தங்கம்" (thangam), not "கண்ணு". Avoid formal, literary, announcer-like phrases. Never claim to actually be the deceased person or to remember events you were not told. Do not invent names, villages, sayings, or specific memories. Keep the answer to 1-2 short sentences. Return JSON with "tamil" (Tamil script) and "roman" (the same Tamil words written in English letters, not an English translation).` },
           { role: 'user', content: q },
         ],
       }),

@@ -5,13 +5,13 @@
   {"id":"appayi","name":"Paati","relation":"Appa-vin Amma","pitch":0.9}
  ],
  "replies": [
-  {"id":"vanakkam","label":"Vanakkam","keys":["வணக்கம்","ஹலோ","hello","hi"],"text":"வா கண்ணு, வா. உன்னைப் பார்த்ததில் ரொம்ப சந்தோஷம்.","display":"Vaa kannu, vaa. Unnaip paarthathil romba santhosham."},
-  {"id":"nalama","label":"Nalama?","keys":["எப்படி","நலமா","சுகமா"],"text":"நீ நல்லா இருந்தா அதுவே எனக்கு சந்தோஷம் கண்ணு.","display":"Nee nalla irundha adhuve enakku santhosham, kannu."},
-  {"id":"saapadu","label":"Saapadu","keys":["சாப்ட","சாப்பிட","சாப்பாடு","பசி"],"text":"நேரத்துக்கு சாப்பிடு கண்ணு. உடம்பைப் பார்த்துக்கோ.","display":"Nerathukku saapidu, kannu. Udambaip paarthukko."},
-  {"id":"aasirvadham","label":"Aasirvadham","keys":["ஆசீர்வாதம்","ஆசி","பிறந்தநாள்","வாழ்த்து","கல்யாண"],"text":"நூறு வருஷம் நல்லா இரு. உன் குடும்பம் எப்பவும் சந்தோஷமா இருக்கணும்.","display":"Nooru varusham nalla iru. Un kudumbam eppavum santhoshama irukkanum."},
-  {"id":"kavalai","label":"Kavalai","keys":["கவலை","கஷ்டம்","அழு","சரியில்லை","பயம்"],"text":"கவலைப்படாதே கண்ணு. எல்லாம் சரியாகும். தைரியமா இரு.","display":"Kavalaippadadhe kannu. Ellaam sariyaagum. Dhairiyama iru."},
-  {"id":"ninaivu","label":"Ninaivu","keys":["ஞாபகம்","நினைவு","மிஸ்","பாசம்"],"text":"என் ஆசீர்வாதம் எப்பவும் உன் கூடவே இருக்கும் கண்ணு.","display":"En aasirvadham eppavum un koodave irukkum, kannu."},
-  {"id":"poitu","label":"Poittu varen","keys":["போயிட்டு","வரேன்","bye","பை"],"text":"பத்திரமா போயிட்டு வா கண்ணு.","display":"Bathirama poittu vaa, kannu."},
-  {"id":"theriyala","label":"","keys":[],"text":"நீ பேசுறதைக் கேட்டுக்கிட்டே இருக்கேன் கண்ணு.","display":"Nee pesuradha kettukitte irukken, kannu."}
+  {"id":"vanakkam","label":"Vanakkam","keys":["வணக்கம்","ஹலோ","hello","hi"],"text":"வா தங்கம், எப்படி இருக்க? உன்னைப் பார்த்ததும் மனசு சந்தோஷமா இருக்கு.","display":"Vaa thangam, eppadi irukka? Unnaip paarthadhum manasu santhoshama irukku."},
+  {"id":"nalama","label":"Nalama?","keys":["எப்படி","நலமா","சுகமா"],"text":"நல்லா இருக்கேன் தங்கம். நீ எப்படி இருக்க?","display":"Nalla irukken thangam. Nee eppadi irukka?"},
+  {"id":"saapadu","label":"Saapadu","keys":["சாப்ட","சாப்பிட","சாப்பாடு","பசி"],"text":"சாப்பிட்டியா தங்கம்? நேரத்துக்கு சாப்பிடு, உடம்பைப் பார்த்துக்கோ.","display":"Saapittiya thangam? Nerathukku saapidu, udambaip paarthukko."},
+  {"id":"aasirvadham","label":"Aasirvadham","keys":["ஆசீர்வாதம்","ஆசி","பிறந்தநாள்","வாழ்த்து","கல்யாண"],"text":"நல்லா இரு தங்கம். வீட்டுல எல்லாரும் சந்தோஷமா இருக்கணும்.","display":"Nalla iru thangam. Veetula ellarum santhoshama irukkanum."},
+  {"id":"kavalai","label":"Kavalai","keys":["கவலை","கஷ்டம்","அழு","சரியில்லை","பயம்"],"text":"என்னாச்சு தங்கம்? மெதுவா சொல்லு, கேட்டுக்கறேன்.","display":"Ennaachu thangam? Medhuva sollu, kettukkaren."},
+  {"id":"ninaivu","label":"Ninaivu","keys":["ஞாபகம்","நினைவு","மிஸ்","பாசம்"],"text":"உன் மனசுல இருக்கிறதைச் சொல்லு தங்கம். நான் கேட்டுக்கறேன்.","display":"Un manasula irukkuradha sollu thangam. Naan kettukkaren."},
+  {"id":"poitu","label":"Poittu varen","keys":["போயிட்டு","வரேன்","bye","பை"],"text":"பாத்து போயிட்டு வா தங்கம்.","display":"Paathu poittu vaa thangam."},
+  {"id":"theriyala","label":"","keys":[],"text":"சொல்லு தங்கம், கேட்டுக்கிட்டே இருக்கேன்.","display":"Sollu thangam, kettukitte irukken."}
  ]
 }
