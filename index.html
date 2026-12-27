@@ -102,7 +102,7 @@ async function ask(q){if(!q.trim())return;
 $('form').onsubmit=e=>{e.preventDefault();ask($('q').value);$('q').value=''};
 
 
-fetch('replies.json').then(r=>r.json()).then(d=>{data=d;
+fetch('replies.json?v=2').then(r=>r.json()).then(d=>{data=d;
   for(const p of d.people){const b=document.createElement('button');
     b.innerHTML=`<img src="photos/${p.id}.jpg" alt=""><span>${p.name}<small>${p.relation}</small></span>`;
     b.onclick=()=>choose(p);$('people').append(b)}});
