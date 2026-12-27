@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ta"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>நம் குடும்பம்</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#14110f;color:#fbf6ee;font:18px/1.5 system-ui,sans-serif;text-align:center}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit;border:0;border-radius:28px;background:#ffffff24;padding:10px 20px}
+#home{max-width:460px;margin:auto;padding:24px 16px}
+h1{font-weight:500}
+#people button{display:flex;align-items:center;gap:16px;width:100%;margin:12px 0;padding:12px;text-align:left;background:#2a241f;border-radius:20px}
+#people img{width:96px;height:112px;object-fit:cover;object-position:top;border-radius:14px}
+#people small{display:block;opacity:.7}
+#call{position:fixed;inset:0;background:#000}
+#photo,#clip{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#top{position:absolute;top:0;left:0;right:0;padding:12px;background:linear-gradient(#000c,#0000)}
+#bottom{position:absolute;bottom:0;left:0;right:0;padding:48px 12px 16px;background:linear-gradient(#0000,#000e 45%)}
+#state::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#888;margin-right:8px}
+#state.listening::before{background:#4ade80;animation:p 1.2s infinite}
+#state.talking::before{background:#f0a94b}
+@keyframes p{50%{opacity:.25}}
+#end{background:#c0392b}
+input{width:62%}
+</style></head><body>
+<div id="home"><h1>நம் குடும்பம்</h1><p>யாருடன் பேச விரும்புகிறீர்கள்?</p><div id="people"></div>
+<p><small>இது கணினி உருவாக்கிய பதில். நினைவுக்காக மட்டும்.</small></p></div>
+<div id="call" hidden>
+<img id="photo" alt=""><video id="clip" playsinline hidden></video><audio id="voice" hidden></audio>
+<div id="top"><span id="who"></span></div>
+<div id="bottom"><p id="said" aria-live="polite"></p><p id="state"></p>
+<form id="form" hidden><input id="q" placeholder="இங்கே எழுதுங்கள்"> <button>கேள்</button></form>
+<button id="type">⌨️ எழுத</button> <button id="end">முடி</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let data,person,turn=0,rec,active=false,timer;
+const clip=$('clip'),voice=$('voice'),said=$('said');
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+function status(cls,text){$('state').className=cls;$('state').textContent=text}
+function stop(){turn++;clearTimeout(timer);rec?.abort();rec=null;
+  window.speechSynthesis?.cancel();clip.pause();clip.hidden=true;voice.pause();
+  if(voice.src.startsWith('blob:'))URL.revokeObjectURL(voice.src);voice.removeAttribute('src')}
+
+// Hands-free: the mic opens by itself and is closed while the photo is talking.
+function listen(){
+  if(!active)return;
+  if(!SR){$('form').hidden=false;status('','எழுதிக் கேளுங்கள்');return}
+  const mine=turn;let heard=false,blocked=false;
+  rec=new SR();rec.lang='ta-IN';
+  rec.onresult=e=>{heard=true;ask(e.results[0][0].transcript)};
+  rec.onerror=e=>{blocked=!['no-speech','aborted'].includes(e.error)};
+  rec.onend=()=>{if(mine!==turn||heard)return;
+    if(blocked){$('form').hidden=false;status('','மைக் வேலை செய்யவில்லை. எழுதுங்கள்.');return}
+    timer=setTimeout(listen,300)};
+  status('listening','கேட்கிறேன்… பேசுங்கள்');rec.start()}
+
+function choose(p){stop();person=p;active=true;
+  $('home').hidden=true;$('call').hidden=false;$('form').hidden=true;
+  $('who').textContent=`${p.name} (${p.relation})`;said.textContent='';
+  $('photo').src=`photos/${p.id}.jpg`;$('photo').alt=p.relation;
+  reply(data.replies[0])}
+
+$('end').onclick=()=>{active=false;stop();$('call').hidden=true;$('home').hidden=false};
+$('type').onclick=()=>{stop();$('form').hidden=false;status('','');$('q').focus()};
+
+// Plays the lip-synced clip if there is one; otherwise the phone reads the text.
+function reply(r){stop();const mine=turn;said.textContent=r.text;status('talking','பேசுகிறேன்…');
+  let done=false,spoken=false;
+  const finish=()=>{if(done||mine!==turn)return;done=true;clearTimeout(timer);clip.hidden=true;listen()};
+  const deviceSpeech=()=>{if(mine!==turn)return;
+    timer=setTimeout(finish,2000+r.text.length*130);
+    if(!window.speechSynthesis)return;
+    const u=new SpeechSynthesisUtterance(r.text);u.lang='ta-IN';u.pitch=person.pitch;u.rate=.9;
+    const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ta'));if(v)u.voice=v;
+    u.onend=finish;speechSynthesis.speak(u)};
+  const speak=async()=>{if(spoken||mine!==turn)return;spoken=true;clip.hidden=true;
+    try{const res=await fetch('api/speech',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({text:r.text,person:person.id}),signal:AbortSignal.timeout(15000)});
+      if(!res.ok)throw Error('speech unavailable');
+      const {audio}=await res.json();if(mine!==turn)return;
+      const bytes=Uint8Array.from(atob(audio),c=>c.charCodeAt(0));
+      voice.src=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));
+      voice.onended=finish;voice.onerror=deviceSpeech;await voice.play();
+    }catch{deviceSpeech()}};
+  clip.onerror=speak;clip.onended=finish;
+  clip.onplaying=()=>{if(mine===turn)clip.hidden=false};
+  clip.src=`clips/${person.id}/${r.id}.mp4`;
+  clip.play().catch(speak)}
+
+const byKeys=q=>data.replies.find(r=>r.keys.some(k=>{
+  const s=q.toLowerCase();return /^[a-z]+$/.test(k)?s.split(/\W+/).includes(k):s.includes(k)}));
+
+async function ask(q){if(!q.trim())return;
+  let r=byKeys(q);
+  if(!r){try{
+      const res=await fetch('api/match',{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({q}),signal:AbortSignal.timeout(6000)});
+      const {id}=await res.json();r=data.replies.find(x=>x.id===id)
+    }catch{}}
+  reply(r||data.replies.at(-1))}
+
+$('form').onsubmit=e=>{e.preventDefault();ask($('q').value);$('q').value=''};
+
+
+fetch('replies.json').then(r=>r.json()).then(d=>{data=d;
+  for(const p of d.people){const b=document.createElement('button');
+    b.innerHTML=`<img src="photos/${p.id}.jpg" alt=""><span>${p.name}<small>${p.relation}</small></span>`;
+    b.onclick=()=>choose(p);$('people').append(b)}});
+</script></body></html>
