@@ -15,7 +15,7 @@ export default async function handler(req, res) {
       method: 'POST',
       headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({
-        model: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+        model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
         temperature: 0.7,
         response_format: { type: 'json_object' },
         messages: [
