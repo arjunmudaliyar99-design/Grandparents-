@@ -25,7 +25,7 @@ export default async function handler(req, res) {
       }),
       signal: AbortSignal.timeout(10000),
     });
-    if (!response.ok) return res.status(502).json({ error: 'provider' });
+    if (!response.ok) return res.status(502).json({ error: 'provider', upstreamStatus: response.status });
     const body = await response.json();
     const answer = JSON.parse(body.choices?.[0]?.message?.content || '{}');
     if (typeof answer.tamil !== 'string' || typeof answer.roman !== 'string' ||
