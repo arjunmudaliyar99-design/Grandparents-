@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="ta"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>நம் குடும்பம்</title>
+<title>Namma Kudumbam</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#14110f;color:#fbf6ee;font:18px/1.5 system-ui,sans-serif;text-align:center}
@@ -23,14 +23,14 @@ h1{font-weight:500}
 #end{background:#c0392b}
 input{width:62%}
 </style></head><body>
-<div id="home"><h1>நம் குடும்பம்</h1><p>யாருடன் பேச விரும்புகிறீர்கள்?</p><div id="people"></div>
-<p><small>இது கணினி உருவாக்கிய பதில். நினைவுக்காக மட்டும்.</small></p></div>
+<div id="home"><h1>Namma Kudumbam</h1><p>Yaarudan pesa virumbugireergal?</p><div id="people"></div>
+<p><small>Badilgal computer uruvakkiyavai. Ninaivukkaga mattum.</small></p></div>
 <div id="call" hidden>
 <img id="photo" alt=""><video id="clip" playsinline hidden></video><audio id="voice" hidden></audio>
 <div id="top"><span id="who"></span></div>
 <div id="bottom"><p id="said" aria-live="polite"></p><p id="state"></p>
-<form id="form" hidden><input id="q" placeholder="இங்கே எழுதுங்கள்"> <button>கேள்</button></form>
-<button id="type">⌨️ எழுத</button> <button id="end">முடி</button></div></div>
+<form id="form" hidden><input id="q" placeholder="Inge kelunga"> <button>Kel</button></form>
+<button id="type">⌨️ Ezhudha</button> <button id="end">Mudi</button></div></div>
 <script>
 const $=id=>document.getElementById(id);
 let data,person,turn=0,rec,active=false,timer;
@@ -45,15 +45,15 @@ function stop(){turn++;clearTimeout(timer);rec?.abort();rec=null;
 // Hands-free: the mic opens by itself and is closed while the photo is talking.
 function listen(){
   if(!active)return;
-  if(!SR){$('form').hidden=false;status('','எழுதிக் கேளுங்கள்');return}
+  if(!SR){$('form').hidden=false;status('','Ezhudhi kelunga');return}
   const mine=turn;let heard=false,blocked=false;
   rec=new SR();rec.lang='ta-IN';
   rec.onresult=e=>{heard=true;ask(e.results[0][0].transcript)};
   rec.onerror=e=>{blocked=!['no-speech','aborted'].includes(e.error)};
   rec.onend=()=>{if(mine!==turn||heard)return;
-    if(blocked){$('form').hidden=false;status('','மைக் வேலை செய்யவில்லை. எழுதுங்கள்.');return}
+    if(blocked){$('form').hidden=false;status('','Mic velai seyyavillai. Ezhudhunga.');return}
     timer=setTimeout(listen,300)};
-  status('listening','கேட்கிறேன்… பேசுங்கள்');rec.start()}
+  status('listening','Ketkiren… pesunga');rec.start()}
 
 function choose(p){stop();person=p;active=true;
   $('home').hidden=true;$('call').hidden=false;$('form').hidden=true;
@@ -65,7 +65,7 @@ $('end').onclick=()=>{active=false;stop();$('call').hidden=true;$('home').hidden
 $('type').onclick=()=>{stop();$('form').hidden=false;status('','');$('q').focus()};
 
 // Plays the lip-synced clip if there is one; otherwise the phone reads the text.
-function reply(r){stop();const mine=turn;said.textContent=r.text;status('talking','பேசுகிறேன்…');
+function reply(r){stop();const mine=turn;said.textContent=r.display||r.text;status('talking','Pesugiren…');
   let done=false,spoken=false;
   const finish=()=>{if(done||mine!==turn)return;done=true;clearTimeout(timer);clip.hidden=true;listen()};
   const deviceSpeech=()=>{if(mine!==turn)return;
@@ -92,12 +92,11 @@ const byKeys=q=>data.replies.find(r=>r.keys.some(k=>{
   const s=q.toLowerCase();return /^[a-z]+$/.test(k)?s.split(/\W+/).includes(k):s.includes(k)}));
 
 async function ask(q){if(!q.trim())return;
-  let r=byKeys(q);
-  if(!r){try{
-      const res=await fetch('api/match',{method:'POST',headers:{'content-type':'application/json'},
-        body:JSON.stringify({q}),signal:AbortSignal.timeout(6000)});
-      const {id}=await res.json();r=data.replies.find(x=>x.id===id)
-    }catch{}}
+  let r;
+  try{const res=await fetch('api/chat',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({q,person:person.id}),signal:AbortSignal.timeout(12000)});
+    if(res.ok)r=await res.json();}catch{}
+  if(!r)r=byKeys(q);
   reply(r||data.replies.at(-1))}
 
 $('form').onsubmit=e=>{e.preventDefault();ask($('q').value);$('q').value=''};

@@ -1,17 +1,17 @@
 {
  "people": [
-  {"id":"thatha","name":"தாத்தா","relation":"அம்மாவின் அப்பா","pitch":0.8},
-  {"id":"ammamma","name":"பாட்டி","relation":"அம்மாவின் அம்மா","pitch":1.0},
-  {"id":"appayi","name":"பாட்டி","relation":"அப்பாவின் அம்மா","pitch":0.9}
+  {"id":"thatha","name":"Thatha","relation":"Amma-vin Appa","pitch":0.8},
+  {"id":"ammamma","name":"Paati","relation":"Amma-vin Amma","pitch":1.0},
+  {"id":"appayi","name":"Paati","relation":"Appa-vin Amma","pitch":0.9}
  ],
  "replies": [
-  {"id":"vanakkam","label":"வணக்கம்","keys":["வணக்கம்","ஹலோ","hello","hi"],"text":"வா கண்ணு, வா. உன்னைப் பார்த்ததில் ரொம்ப சந்தோஷம்."},
-  {"id":"nalama","label":"எப்படி இருக்கீங்க?","keys":["எப்படி","நலமா","சுகமா"],"text":"நீ நல்லா இருந்தா அதுவே எனக்கு சந்தோஷம் கண்ணு."},
-  {"id":"saapadu","label":"சாப்பாடு","keys":["சாப்ட","சாப்பிட","சாப்பாடு","பசி"],"text":"நேரத்துக்கு சாப்பிடு கண்ணு. உடம்பைப் பார்த்துக்கோ."},
-  {"id":"aasirvadham","label":"ஆசீர்வாதம்","keys":["ஆசீர்வாதம்","ஆசி","பிறந்தநாள்","வாழ்த்து","கல்யாண"],"text":"நூறு வருஷம் நல்லா இரு. உன் குடும்பம் எப்பவும் சந்தோஷமா இருக்கணும்."},
-  {"id":"kavalai","label":"மனசு சரியில்லை","keys":["கவலை","கஷ்டம்","அழு","சரியில்லை","பயம்"],"text":"கவலைப்படாதே கண்ணு. எல்லாம் சரியாகும். தைரியமா இரு."},
-  {"id":"ninaivu","label":"உங்க ஞாபகம்","keys":["ஞாபகம்","நினைவு","மிஸ்","பாசம்"],"text":"என் ஆசீர்வாதம் எப்பவும் உன் கூடவே இருக்கும் கண்ணு."},
-  {"id":"poitu","label":"போயிட்டு வரேன்","keys":["போயிட்டு","வரேன்","bye","பை"],"text":"பத்திரமா போயிட்டு வா கண்ணு."},
-  {"id":"theriyala","label":"","keys":[],"text":"நீ பேசுறதைக் கேட்டுக்கிட்டே இருக்கேன் கண்ணு."}
+  {"id":"vanakkam","label":"Vanakkam","keys":["வணக்கம்","ஹலோ","hello","hi"],"text":"வா கண்ணு, வா. உன்னைப் பார்த்ததில் ரொம்ப சந்தோஷம்.","display":"Vaa kannu, vaa. Unnaip paarthathil romba santhosham."},
+  {"id":"nalama","label":"Nalama?","keys":["எப்படி","நலமா","சுகமா"],"text":"நீ நல்லா இருந்தா அதுவே எனக்கு சந்தோஷம் கண்ணு.","display":"Nee nalla irundha adhuve enakku santhosham, kannu."},
+  {"id":"saapadu","label":"Saapadu","keys":["சாப்ட","சாப்பிட","சாப்பாடு","பசி"],"text":"நேரத்துக்கு சாப்பிடு கண்ணு. உடம்பைப் பார்த்துக்கோ.","display":"Nerathukku saapidu, kannu. Udambaip paarthukko."},
+  {"id":"aasirvadham","label":"Aasirvadham","keys":["ஆசீர்வாதம்","ஆசி","பிறந்தநாள்","வாழ்த்து","கல்யாண"],"text":"நூறு வருஷம் நல்லா இரு. உன் குடும்பம் எப்பவும் சந்தோஷமா இருக்கணும்.","display":"Nooru varusham nalla iru. Un kudumbam eppavum santhoshama irukkanum."},
+  {"id":"kavalai","label":"Kavalai","keys":["கவலை","கஷ்டம்","அழு","சரியில்லை","பயம்"],"text":"கவலைப்படாதே கண்ணு. எல்லாம் சரியாகும். தைரியமா இரு.","display":"Kavalaippadadhe kannu. Ellaam sariyaagum. Dhairiyama iru."},
+  {"id":"ninaivu","label":"Ninaivu","keys":["ஞாபகம்","நினைவு","மிஸ்","பாசம்"],"text":"என் ஆசீர்வாதம் எப்பவும் உன் கூடவே இருக்கும் கண்ணு.","display":"En aasirvadham eppavum un koodave irukkum, kannu."},
+  {"id":"poitu","label":"Poittu varen","keys":["போயிட்டு","வரேன்","bye","பை"],"text":"பத்திரமா போயிட்டு வா கண்ணு.","display":"Bathirama poittu vaa, kannu."},
+  {"id":"theriyala","label":"","keys":[],"text":"நீ பேசுறதைக் கேட்டுக்கிட்டே இருக்கேன் கண்ணு.","display":"Nee pesuradha kettukitte irukken, kannu."}
  ]
 }
